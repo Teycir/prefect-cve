@@ -1,0 +1,34 @@
+{
+  "name": "ssrf-loopback-blocked-automation",
+  "description": "",
+  "enabled": true,
+  "tags": [],
+  "trigger": {
+    "type": "event",
+    "id": "0ab316ff-7605-4fda-9f2c-b77c8496c02b",
+    "match": {
+      "prefect.resource.id": "ssrf-loopback.target"
+    },
+    "match_related": {},
+    "after": [],
+    "expect": [
+      "ssrf.probe.loopback"
+    ],
+    "for_each": [],
+    "posture": "Reactive",
+    "threshold": 1,
+    "within": 0.0
+  },
+  "actions": [
+    {
+      "type": "call-webhook",
+      "block_document_id": "e016d055-77db-4131-adbe-b9a773d22824",
+      "payload": "bypass-control-payload"
+    }
+  ],
+  "actions_on_trigger": [],
+  "actions_on_resolve": [],
+  "id": "813dfd3a-c0e7-48dd-b9f7-b3ca0fc1b959",
+  "created": "2026-12-16T16:58:51.891417Z",
+  "updated": "2026-12-16T16:58:51.891460Z"
+}

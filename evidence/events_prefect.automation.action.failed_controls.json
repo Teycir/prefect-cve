@@ -1,0 +1,44 @@
+{
+  "events": [
+    {
+      "occurred": "2026-12-16T16:59:03.009927Z",
+      "event": "prefect.automation.action.failed",
+      "resource": {
+        "prefect.resource.id": "prefect.automation.813dfd3a-c0e7-48dd-b9f7-b3ca0fc1b959",
+        "prefect.resource.name": "ssrf-loopback-blocked-automation",
+        "prefect.trigger-type": "event",
+        "prefect.posture": "Reactive"
+      },
+      "related": [
+        {
+          "prefect.resource.id": "prefect.block-document.e016d055-77db-4131-adbe-b9a773d22824",
+          "prefect.resource.role": "block",
+          "prefect.resource.name": "ssrf-loopback-blocked-webhook"
+        },
+        {
+          "prefect.resource.id": "prefect.block-type.webhook",
+          "prefect.resource.role": "block-type"
+        },
+        {
+          "prefect.resource.id": "prefect.event.01a27fcb-0bd2-7fa6-8fa7-a4383e4d44c5",
+          "prefect.resource.role": "automation-triggered-event"
+        },
+        {
+          "prefect.resource.id": "prefect.event.96df1739-fae0-46ed-baee-d8ef93deadf7",
+          "prefect.resource.role": "triggering-event"
+        }
+      ],
+      "payload": {
+        "action_index": 0,
+        "action_type": "call-webhook",
+        "invocation": "01a27fcb-0bd2-7f8f-8d30-ab8ba4f75b29",
+        "reason": "Webhook call failed: ValueError(\"'http://127.0.0.1:8899/should-be-blocked' is not a valid URL.  It resolves to the private address 127.0.0.1.\")"
+      },
+      "id": "01a27fcb-0be1-7fb3-b803-b7a63f242c5c",
+      "follows": "01a27fcb-0be1-7bdd-b42e-d70021448e8f",
+      "received": "2026-12-16T16:59:03.010023Z"
+    }
+  ],
+  "total": 1,
+  "next_page": null
+}

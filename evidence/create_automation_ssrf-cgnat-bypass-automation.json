@@ -1,0 +1,34 @@
+{
+  "name": "ssrf-cgnat-bypass-automation",
+  "description": "",
+  "enabled": true,
+  "tags": [],
+  "trigger": {
+    "type": "event",
+    "id": "5e3a8de8-815c-48a5-b5f8-ffe9150387a1",
+    "match": {
+      "prefect.resource.id": "ssrf-cgnat.target"
+    },
+    "match_related": {},
+    "after": [],
+    "expect": [
+      "ssrf.probe.cgnat"
+    ],
+    "for_each": [],
+    "posture": "Reactive",
+    "threshold": 1,
+    "within": 0.0
+  },
+  "actions": [
+    {
+      "type": "call-webhook",
+      "block_document_id": "0b9e79ec-453f-4f60-aa9c-bccdcab74c95",
+      "payload": "bypass-control-payload"
+    }
+  ],
+  "actions_on_trigger": [],
+  "actions_on_resolve": [],
+  "id": "a374abfe-6912-4b69-b746-4009b4ec8430",
+  "created": "2026-12-16T16:58:51.871604Z",
+  "updated": "2026-12-16T16:58:51.871658Z"
+}

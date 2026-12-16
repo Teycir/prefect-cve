@@ -1,0 +1,9 @@
+# Timestamp: 2026-12-16T17:00:31Z
+# Source: prefect.utilities.urls.validate_restricted_url with allow_private_urls=False semantics
+REJECTED (ValueError: 'http://127.0.0.1:8899/x' is not a valid URL.  It resolves to the private address 127.0.0.1.) | http://127.0.0.1:8899/x | is_private=True is_global=False is_loopback=True
+REJECTED (ValueError: 'http://169.254.169.254/latest/meta-data/' is not a valid URL.  It resolves to the private address 169.254.169.254.) | http://169.254.169.254/latest/meta-data/ | is_private=True is_global=False is_loopback=False
+ACCEPTED | http://100.64.0.1:8900/cgnat-bypass | is_private=False is_global=False is_loopback=False
+ACCEPTED | http://100.100.100.200/latest/meta-data/ | is_private=False is_global=False is_loopback=False
+ACCEPTED | http://100.127.255.254/ | is_private=False is_global=False is_loopback=False
+REJECTED (ValueError: 'http://192.168.1.1/' is not a valid URL.  It resolves to the private address 192.168.1.1.) | http://192.168.1.1/ | is_private=True is_global=False is_loopback=False
+REJECTED (ValueError: 'http://[fd00::1]/' is not a valid URL.  It resolves to the private address fd00::1.) | http://[fd00::1]/ | hostname

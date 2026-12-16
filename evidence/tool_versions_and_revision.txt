@@ -1,0 +1,12 @@
+UTC: 2026-12-16T17:04:57Z
+repo: /home/teycir/Repos/prefect-audit
+git_head: 9b541bce1baf48c1cfb4807a258a740aa813fc12
+git_short: 9b541bc
+git_subject: docs: link Airflow Unfactor and make the migration example runnable (#24444)
+git_status_porcelain:
+python_system: Python 3.12.3
+python_venv: Python 3.12.3
+prefect_version: 3.9.0 
+curl: curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10
+docker: Docker version 29.10.1, build c48360f
+os: Linux teycir-G5-KF5 6.14.0-37-generic #37~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Nov 20 10:25:38 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
