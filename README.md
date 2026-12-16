@@ -299,18 +299,14 @@ docker run --rm --net=host --cap-add NET_ADMIN alpine:3.20 sh -c \
 
 ## Disclosure status
 
-**Private report submitted; not public.** On 2026-12-16, the advisory was
+On 2026-12-16, the advisory was
 submitted to Prefect through GitHub's private security advisory feature:
 <https://github.com/PrefectHQ/prefect/security/advisories/GHSA-c64x-qf9h-cc7g>.
 The advisory is private and not published. No CVE is assigned yet. A CVE
 request was submitted to VulnCheck, the sole selected CNA (reference
 `2cb4e024-7906-4033-9d74-a2da8c0fc86d`); the reporter handles vendor
-disclosure. The report and PoCs remain private local staging material. See
-`disclosure/contact-log.md`.
+disclosure. 
 
-Do not publish or push this repository publicly until a CVE record is
-published (or a vendor fix is released with agreed disclosure). Do not file
-with more than one CNA for the same finding.
 
 ## Evidence
 
