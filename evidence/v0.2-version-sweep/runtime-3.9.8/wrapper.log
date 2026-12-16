@@ -1,0 +1,26 @@
+[*] Source: /tmp/opencode/prefect-3.9.8 @ ecfab591d70a5cb2a56c840c1345961e23fef8a4
+[!] Note: recorded evidence used 9b541bce1baf48c1cfb4807a258a740aa813fc12 (3.9.0); continuing with supplied source.
+[*] Host Python: 3.12.3
+[*] Using existing venv: /tmp/opencode/prefect-3.9.8/.venv
+[*] Prefect: 3.9.8
+[*] Adding loopback alias 100.100.100.200/32
+[*] Adding loopback alias 100.64.0.1/32
+[*] Starting isolated Prefect server on 127.0.0.1:4297
+[+] Server ready after 8s
+[*] 01-rt01-alibaba-100.100.100.200
+[PASS] 01-rt01-alibaba-100.100.100.200
+       listener_hits=1 client=100.100.100.200 action=executed response_body='{"secret": "PREFECT_SSRF_PROOF_adf071a5b4ce42fb224474dace90cbf6", "path": "/internal/ea1a9664e735"}'
+[*] 02-rt01-cgnat-100.64.0.1
+[PASS] 02-rt01-cgnat-100.64.0.1
+       listener_hits=1 client=100.64.0.1 action=executed response_body='{"secret": "PREFECT_SSRF_PROOF_46268a8ef0c9fcb946081db80af82d87", "path": "/internal/79be0b5a8b71"}'
+[*] 03-rt02-default-allow-loopback
+[PASS] 03-rt02-default-allow-loopback
+       listener_hits=1 client=127.0.0.1 action=executed response_body='{"secret": "PREFECT_SSRF_PROOF_9cc1aab064c470590c1038452778214a", "path": "/internal/27020c87f03c"}'
+[*] 04-control-loopback-blocked
+[PASS] 04-control-loopback-blocked
+       listener_hits=0 client=- action=failed response_body=''
+
+Artifacts: /tmp/opencode/rt01-398
+This run: /tmp/opencode/rt01-398/run.XE6TiF
+Server log: /tmp/opencode/rt01-398/run.XE6TiF/prefect-server.log
+RESULT: PASS — end-to-end RT-01 reproduced

@@ -1,0 +1,9 @@
+captured_utc=2026-12-16T17:49:09Z
+source_dir=/tmp/opencode/prefect-3.9.8 (shallow clone of tag 3.9.8)
+git_commit=ecfab591d70a5cb2a56c840c1345961e23fef8a4
+git_describe=3.9.8
+python=3.12.3
+prefect=3.9.8
+prefect_file=/tmp/opencode/prefect-3.9.8/src/prefect/__init__.py
+wrapper_command=./pocs/reproduce_rt01.sh --source /tmp/opencode/prefect-3.9.8 --port 4297 --outdir /tmp/opencode/rt01-398
+wrapper_exit=0

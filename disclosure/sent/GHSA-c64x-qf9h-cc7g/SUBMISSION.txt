@@ -1,0 +1,11 @@
+Reference: GHSA-c64x-qf9h-cc7g
+URL: https://github.com/PrefectHQ/prefect/security/advisories/GHSA-c64x-qf9h-cc7g
+Channel: GitHub private security advisory (PrefectHQ/prefect)
+Submitted: 2026-12-16 (recorded 18:53Z)
+Status: private; not published; no CVE; no CNA submission
+Follow-up email: disclosure/sent/GHSA-c64x-qf9h-cc7g/email-20261216T185951Z.eml
+Email From: teycir@protonmail.com
+Email To: bugbounty@prefect.io, security@prefect.io
+Email Date: 2026-12-16T18:59:51Z
+Message-ID: <guwSFz2flJU9lpuaO1kc8rGCTvrwQpXCR0edbG6laQnYJlagygrvRcnf8CUtRS91qSJDOiOY-uANcl_ws5SXgnfZIdxzUjNSJqN7FoxXcbI=@protonmail.com>
+Email SHA-256: 13a6ca8af8c68b7c4b45bd18bde157dbfc1709587691465e4860b0faeda1f5b8

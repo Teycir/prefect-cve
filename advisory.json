@@ -2,15 +2,16 @@
   "schema": "cve-repo-advisory/1",
   "repo": "Teycir/prefect-cve",
   "as_of": "2026-12-16",
+  "submission_document": "cve-submission/advisory.md",
   "source_of_truth": "This repository's own files, and the published CVE record for the CVE ID, affected range and fixed version. Null means not recorded here; never infer or invent values.",
   "title": "prefect: Webhook SSRF protection bypass via RFC 6598 CGNAT addresses (RT-01)",
   "product": {
-    "name": "PrefectHQ/prefect (prefect 3.9.0)",
+    "name": "PrefectHQ/prefect (prefect)",
     "upstream": "https://github.com/PrefectHQ/prefect"
   },
-  "summary": "Webhook blocks with `allow_private_urls=false` reject only addresses for which Python reports `ip.is_private == True`. Python 3.12 treats the RFC 6598 Shared Address Space `100.64.0.0/10` (including Alibaba Cloud metadata `100.100.100.200`) as `is_private=False`/`is_global=False`, so the URL passes pre-flight and connection-time validation. The `call-webhook` automation action returns `response_body` in `prefect.automation.action.executed`, enabling response exfiltration. A separate informational finding (RT-02): the documented default `allow_private_urls=true` permits loopback SSRF.",
-  "affected": "Tested at commit 9b541bce1baf48c1cfb4807a258a740aa813fc12 (prefect 3.9.0), which was current main HEAD at assessment time. No fixed version recorded.",
-  "fix_status": "No fix recorded; commit 9b541bce1baf48c1cfb4807a258a740aa813fc12 still checks only ip.is_private (PRIORITY.md)",
+  "summary": "Webhook blocks with `allow_private_urls=false` reject only addresses for which Python reports `ip.is_private == True`. Python 3.12 treats the RFC 6598 Shared Address Space `100.64.0.0/10` (including Alibaba Cloud metadata `100.100.100.200`) as `is_private=False`/`is_global=False`, so the URL passes pre-flight and connection-time validation. The `call-webhook` automation action returns `response_body` in `prefect.automation.action.executed`, enabling response exfiltration. The attacker must be able to create Webhook block documents and automations and read the resulting automation action events. A separate informational finding (RT-02): the documented default `allow_private_urls=true` permits loopback SSRF.",
+  "affected": "Observed affected versions include 3.0.2, 3.6.27, 3.6.28.dev2, 3.6.28, 3.9.0, and 3.9.8. Additional source-inspected affected versions: 3.9.9.dev2 and current main commit 9b541bce1baf48c1cfb4807a258a740aa813fc12. Runtime-confirmed on tagged 3.9.8 (commit ecfab591d70a5cb2a56c840c1345961e23fef8a4) and on current main. Tags 3.0.0 and 3.0.1 lack the Webhook allow_private_urls setting. Not every intermediate release was checked. No fixed version recorded. Commit 9b541 reports 3.9.0 from the local editable install's fallback version configuration; it is not the 3.9.0 tag.",
+  "fix_status": "No fix recorded; tagged 3.9.8 and main commit 9b541bce1baf48c1cfb4807a258a740aa813fc12 still reject only ip.is_private. The CVE-2026-7724 fix (commit 7c70ac54a5e101431d83b9f2681ec88d5e0021ed) added connection-time validation but did not add RFC 6598 coverage (PRIORITY.md, evidence/v0.2-version-sweep/duplicate-analysis.md)",
   "cwe": [
     "CWE-918"
   ],
@@ -20,14 +21,15 @@
       "title": "SSRF protection bypass in Webhook block via RFC 6598 CGNAT addresses allows requests to metadata/internal services with response exfiltration",
       "severity": "High",
       "cvss_version": "3.1",
-      "cvss_score": 7.2,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+      "cvss_score": 8.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
       "cwe": [
         "CWE-918"
       ],
       "cve": null,
-      "status": "Confirmed locally 2026-12-16; no vendor acknowledgement or CVE",
-      "note": "7.9 with PR:N if the default unauthenticated self-hosted API is reachable; 7.2 assumes a low-privileged API principal able to create block documents and automations."
+      "status": "Confirmed locally on 2026-12-16 against current main and tagged 3.9.8; private GHSA-c64x-qf9h-cc7g submitted to the vendor; no vendor acknowledgement or CVE",
+      "prerequisites": "The attacker must be able to create Webhook block documents and automations and read the resulting automation action events. The API must be reachable over a network for AV:N; PREFECT_SERVER_API_HOST defaults to 127.0.0.1 and requires operator exposure such as --host 0.0.0.0, a reverse proxy, or port publishing.",
+      "note": "Proposed primary score 8.6 applies to an unauthenticated, network-reachable self-hosted deployment with PREFECT_SERVER_API_AUTH_STRING unset. The default API bind is 127.0.0.1, so a loopback-only API would not have AV:N. If an external auth layer limits the attacker to a low-privilege principal: 7.7 (PR:L). If the attacker needs the single shared built-in Basic Auth credential: 6.8 (PR:H). C:H is justified by potential disclosure of sensitive internal service responses reachable from the server, not by a claim of actual Alibaba Cloud credential theft. The response body is truncated at 1,000 characters and multiple requests are possible."
     },
     {
       "id": "RT-02",
@@ -42,27 +44,57 @@
       ],
       "cve": null,
       "status": "Confirmed informational; documented default behavior",
-      "note": "If treated as a vulnerability, the technical vector is CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N = 7.2."
+      "note": "Recorded as Informational 0.0. If treated as a vulnerability in an unauthenticated network-reachable deployment, the technical vector is CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N = 8.6; with a low-privilege principal it is 7.7 (PR:L). Default PREFECT_SERVER_API_HOST is 127.0.0.1."
     }
   ],
   "cve": {
     "ids": [],
     "status": "None assigned or recorded."
   },
-  "related_cves": [],
-  "disclosure": "No vendor or CNA submission recorded as of 2026-12-16. Intended channel: GitHub private security advisory per Prefect SECURITY.md. Do not open a public issue. Private local staging only; no public release before CVE publication or vendor fix plus agreed disclosure.",
-  "status": "FINAL report verified in a local authorized lab; no CVE assigned; private staging repository; not published.",
+  "related_cves": [
+    "CVE-2026-7724"
+  ],
+  "ghsa": {
+    "id": "GHSA-c64x-qf9h-cc7g",
+    "url": "https://github.com/PrefectHQ/prefect/security/advisories/GHSA-c64x-qf9h-cc7g",
+    "status": "Private advisory submitted to PrefectHQ/prefect on 2026-12-16; not published",
+    "submitted": "2026-12-16 (recorded 18:53Z)"
+  },
+  "cna": {
+    "name": "VulnCheck",
+    "reference": "2cb4e024-7906-4033-9d74-a2da8c0fc86d",
+    "channel": "https://www.vulncheck.com/advisories/report",
+    "purpose": "CVE assignment request only; reporter handles vendor disclosure",
+    "submitted": "2026-12-16 (recorded 19:08Z)",
+    "cve_assigned": null,
+    "status": "Submitted; pending CVE assignment"
+  },
+  "disclosure": "Private vendor report submitted on 2026-12-16 through GitHub's private security advisory feature as GHSA-c64x-qf9h-cc7g (https://github.com/PrefectHQ/prefect/security/advisories/GHSA-c64x-qf9h-cc7g). A follow-up email was sent on 2026-12-16T18:59:51Z from teycir@protonmail.com to bugbounty@prefect.io and security@prefect.io with the GHSA link and the private PoC repository link; sent copy at disclosure/sent/GHSA-c64x-qf9h-cc7g/email-20261216T185951Z.eml. A CVE request was submitted to VulnCheck (sole selected CNA) on 2026-12-16 (recorded 19:08Z), reference 2cb4e024-7906-4033-9d74-a2da8c0fc86d; the reporter handles vendor disclosure. The advisory is private and not published. No vendor acknowledgement received. No CVE assigned yet. Submitted cover text at disclosure/drafts/github-security-advisory-v0.4.md; sent archive at disclosure/sent/GHSA-c64x-qf9h-cc7g/. Private local staging only; no public release before CVE publication or vendor fix plus agreed disclosure.",
+  "status": "v0.4 package; private GHSA-c64x-qf9h-cc7g submitted 2026-12-16; VulnCheck CNA case 2cb4e024-7906-4033-9d74-a2da8c0fc86d submitted for CVE assignment; local authorized lab evidence; v0.2, v0.3, and v0.4 corrections recorded; no CVE assigned yet; private staging repository; not published.",
   "notes": [
     "RT-01 is the primary finding: it bypasses the explicit allow_private_urls=false hardening control.",
+    "Security contract: the allow_private_urls field description and validate_restricted_url docstring describe an SSRF control for internal services, including cloud metadata and in-cluster services. RFC 6598 100.64.0.0/10 is Shared Address Space, not public Internet space and used for internal connectivity. ip.is_private is an implementation detail, not a complete restricted-address policy. The vendor may clarify the intended boundary during private disclosure.",
+    "Privilege prerequisite: attacker must be able to create Webhook block documents and automations and read the resulting automation action events.",
+    "PREFECT_SERVER_API_HOST defaults to 127.0.0.1. Remote exploitation requires the operator to expose the API. The recorded lab server bound 127.0.0.1, so the run proves the server-side request chain, not remote API exposure.",
     "RT-02 is the documented default allow_private_urls=true setting and is recorded separately as an informational hardening gap.",
-    "The exact Alibaba metadata IP 100.100.100.200 was emulated on loopback in the lab; no external metadata service was contacted.",
-    "Duplicate check performed 2026-12-16T17:11:41Z found no matching public issue/PR/CVE for the RFC 6598 predicate bypass."
+    "The exact Alibaba metadata IP 100.100.100.200 was emulated on loopback in the lab; no external metadata service was contacted. Real Alibaba Cloud credential retrieval was not tested and depends on metadata service requirements and the 1,000-character response_body limit.",
+    "The built-in self-hosted Basic Auth setting is one shared API credential; no per-user RBAC was found in the reviewed self-hosted API path.",
+    "Duplicate check performed 2026-12-16: no matching public GitHub issue/PR/CVE for the RFC 6598 bypass found. Public searches cannot prove no private report exists. CVE-2026-7724 (GHSA-p3pq-hxmr-vqqr) is a DNS-rebinding TOCTOU issue with a different root cause and does not fix RT-01.",
+    "The historical v0.1 report is unchanged at cve-submission/archive/report_20261216_170756.md. The errata and current advisory supersede its wrong 7.2/7.9 scores and its 3.9.0 label for commit 9b541. advisory.md is the only authoritative submission document."
   ],
   "files": {
     "readme": "README.md",
+    "submission_document": "cve-submission/advisory.md",
     "reports": [
-      "cve-submission/report_20261216_170756.md"
+      "cve-submission/archive/report_20261216_170756.md"
     ],
+    "archived_reports": [
+      "cve-submission/archive/report_20261216_170756.md"
+    ],
+    "errata": [
+      "cve-submission/errata-20261216.md"
+    ],
+    "disclosure_draft": "disclosure/drafts/github-security-advisory-v0.4.md",
     "status_records": [
       "PRIORITY.md"
     ],
@@ -70,7 +102,9 @@
       "pocs/"
     ],
     "evidence": [
-      "evidence/"
+      "evidence/",
+      "evidence/v0.2-version-sweep/",
+      "evidence/v0.3-review/"
     ],
     "submission": [
       "cve-submission/",
@@ -81,7 +115,9 @@
     ],
     "assigned_cve_records": [],
     "checksums": [
-      "evidence/SHA256SUMS.txt"
+      "evidence/SHA256SUMS.txt",
+      "evidence/v0.2-version-sweep/SHA256SUMS.txt",
+      "evidence/v0.3-review/SHA256SUMS.txt"
     ]
   }
 }

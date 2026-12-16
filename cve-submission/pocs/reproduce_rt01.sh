@@ -17,7 +17,6 @@
 set -euo pipefail
 
 PINNED_COMMIT="9b541bce1baf48c1cfb4807a258a740aa813fc12"
-PINNED_VERSION="3.9.0"
 DOCKER_IMAGE="${DOCKER_IMAGE:-alpine:3.20}"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -96,7 +95,7 @@ SOURCE="$(cd -- "$SOURCE" && pwd)"
 ACTUAL_COMMIT="$(git -C "$SOURCE" rev-parse HEAD 2>/dev/null || echo unknown)"
 echo "[*] Source: $SOURCE @ $ACTUAL_COMMIT"
 if [[ "$ACTUAL_COMMIT" != "$PINNED_COMMIT" ]]; then
-    echo "[!] Note: recorded evidence used $PINNED_COMMIT ($PINNED_VERSION); continuing with supplied source." >&2
+    echo "[!] Note: recorded evidence used $PINNED_COMMIT (main at capture time); continuing with supplied source." >&2
 fi
 
 if [[ -n "${PYTHON_BIN:-}" ]]; then

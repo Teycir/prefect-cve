@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-12-16T17:46:26Z",
+  "prefect_url": "http://127.0.0.1:4297/api",
+  "bind_host": "127.0.0.1",
+  "port": 46821,
+  "url": "http://127.0.0.1:46821/internal/b967d0eb2f2e",
+  "allow_private_urls": false,
+  "block_document_id": "ab1713b3-edcc-4073-9758-a875071492b6",
+  "automation_id": "0a78307d-0a42-4e2d-b6b0-67b89e98e896",
+  "event_name": "ssrf.probe.b967d0eb2f2e",
+  "resource_id": "ssrf-probe-b967d0eb2f2e",
+  "listener_hits": [],
+  "action_executed": null,
+  "action_failed": {
+    "occurred": "2026-12-16T17:46:23.800748Z",
+    "event": "prefect.automation.action.failed",
+    "resource": {
+      "prefect.resource.id": "prefect.automation.0a78307d-0a42-4e2d-b6b0-67b89e98e896",
+      "prefect.resource.name": "ssrf-proof-automation-b967d0eb2f2e",
+      "prefect.trigger-type": "event",
+      "prefect.posture": "Reactive"
+    },
+    "related": [
+      {
+        "prefect.resource.id": "prefect.block-document.ab1713b3-edcc-4073-9758-a875071492b6",
+        "prefect.resource.role": "block",
+        "prefect.resource.name": "ssrf-proof-webhook-b967d0eb2f2e"
+      },
+      {
+        "prefect.resource.id": "prefect.block-type.webhook",
+        "prefect.resource.role": "block-type"
+      },
+      {
+        "prefect.resource.id": "prefect.event.01a27ff6-64a8-7470-b286-87e425911f19",
+        "prefect.resource.role": "automation-triggered-event"
+      },
+      {
+        "prefect.resource.id": "prefect.event.fc43478b-5baf-416f-b048-d56d92866164",
+        "prefect.resource.role": "triggering-event"
+      }
+    ],
+    "payload": {
+      "action_index": 0,
+      "action_type": "call-webhook",
+      "invocation": "01a27ff6-64a9-71a4-b3a9-8f8d52b6ac8a",
+      "reason": "Webhook call failed: ValueError(\"'http://127.0.0.1:46821/internal/b967d0eb2f2e' is not a valid URL.  It resolves to the private address 127.0.0.1.\")"
+    },
+    "id": "01a27ff6-64b8-77eb-948d-e2944b8f8ef1",
+    "follows": "01a27ff6-64b8-70f7-a289-f030d4052f1b",
+    "received": "2026-12-16T17:46:23.800839Z"
+  }
+}

@@ -1,0 +1,113 @@
+captured_utc=2026-12-16T18:06:59Z
+sources:
+  https://raw.githubusercontent.com/PrefectHQ/prefect/3.9.8/src/prefect/settings/models/server/api.py
+  https://raw.githubusercontent.com/PrefectHQ/prefect/3.9.8/src/prefect/cli/server.py
+  https://raw.githubusercontent.com/PrefectHQ/prefect/3.9.8/docs/v3/how-to-guides/self-hosted/server-docker.mdx
+  https://raw.githubusercontent.com/PrefectHQ/prefect/9b541bce1baf48c1cfb4807a258a740aa813fc12/src/prefect/settings/models/server/api.py
+  https://raw.githubusercontent.com/PrefectHQ/prefect/9b541bce1baf48c1cfb4807a258a740aa813fc12/src/prefect/cli/server.py
+  https://raw.githubusercontent.com/PrefectHQ/prefect/9b541bce1baf48c1cfb4807a258a740aa813fc12/docs/v3/how-to-guides/self-hosted/server-docker.mdx
+
+== 3.9.8 settings default ==
+
+    auth_string: Optional[SecretStr] = Field(
+        default=None,
+        description="A string to use for basic authentication with the API in the form 'user:password'.",
+    )
+
+    host: str = Field(
+        default="127.0.0.1",
+        description="The API's host address (defaults to `127.0.0.1`).",
+    )
+
+    port: int = Field(
+        default=4200,
+        description="The API's port address (defaults to `4200`).",
+    )
+
+== 3.9.8 CLI host option ==
+
+@server_app.command()
+@with_cli_exception_handling
+def start(
+    *,
+    host: Annotated[
+        Optional[str],
+        cyclopts.Parameter(
+            "--host", help="Server host address. [from PREFECT_SERVER_API_HOST]"
+        ),
+    ] = None,
+    port: Annotated[
+        Optional[int],
+        cyclopts.Parameter(
+            "--port", help="Server port. [from PREFECT_SERVER_API_PORT]"
+        ),
+    ] = None,
+    keep_alive_timeout: Annotated[
+        Optional[int],
+        cyclopts.Parameter(
+            "--keep-alive-timeout",
+
+== 3.9.8 Docker guide external access note ==
+---
+title: How to run the Prefect server in Docker
+sidebarTitle: Run the Prefect server in Docker
+description: Run a containerized Prefect server instance with Docker.
+keywords: ["self-hosted", "Docker", "container", "server", "prefect server"]
+---
+
+You can use the official Prefect Docker image to run a server in a container.
+
+If you're running a server in a Docker container, you need to:
+
+- Port forward the server to your local machine (e.g. `-p 4200:4200`)
+- Set the `--host` flag on the `prefect server start` command to `0.0.0.0`
+- Set the API server address, `PREFECT_API_URL`, to use Prefect within a container.
+
+For example:
+
+```bash
+docker run -p 4200:4200 -d --rm prefecthq/prefect:3-latest -- prefect server start --host 0.0.0.0
+```
+
+<Tip>
+
+== main settings default ==
+
+    auth_string: Optional[SecretStr] = Field(
+        default=None,
+        description="A string to use for basic authentication with the API in the form 'user:password'.",
+    )
+
+    host: str = Field(
+        default="127.0.0.1",
+        description="The API's host address (defaults to `127.0.0.1`).",
+    )
+
+    port: int = Field(
+        default=4200,
+        description="The API's port address (defaults to `4200`).",
+    )
+
+== main Docker guide external access note ==
+---
+title: How to run the Prefect server in Docker
+sidebarTitle: Run the Prefect server in Docker
+description: Run a containerized Prefect server instance with Docker.
+keywords: ["self-hosted", "Docker", "container", "server", "prefect server"]
+---
+
+You can use the official Prefect Docker image to run a server in a container.
+
+If you're running a server in a Docker container, you need to:
+
+- Port forward the server to your local machine (e.g. `-p 4200:4200`)
+- Set the `--host` flag on the `prefect server start` command to `0.0.0.0`
+- Set the API server address, `PREFECT_API_URL`, to use Prefect within a container.
+
+For example:
+
+```bash
+docker run -p 4200:4200 -d --rm prefecthq/prefect:3-latest -- prefect server start --host 0.0.0.0
+```
+
+<Tip>

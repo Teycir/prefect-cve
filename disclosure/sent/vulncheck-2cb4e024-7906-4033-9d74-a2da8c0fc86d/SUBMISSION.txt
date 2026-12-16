@@ -1,0 +1,6 @@
+Reference: 2cb4e024-7906-4033-9d74-a2da8c0fc86d
+Channel: VulnCheck Report a Vulnerability - https://www.vulncheck.com/advisories/report
+Purpose: CVE assignment request only; reporter handles vendor disclosure
+Submitted: 2026-12-16 (recorded 19:08Z)
+Status: pending; no CVE assigned yet
+Related: GHSA-c64x-qf9h-cc7g; private report sent to Prefect 2026-12-16

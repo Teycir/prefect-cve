@@ -1,0 +1,77 @@
+{
+  "timestamp_utc": "2026-12-16T17:46:21Z",
+  "prefect_url": "http://127.0.0.1:4297/api",
+  "bind_host": "127.0.0.1",
+  "port": 44507,
+  "url": "http://127.0.0.1:44507/internal/27020c87f03c",
+  "allow_private_urls": true,
+  "block_document_id": "56f106e0-772d-4629-bcfd-2a27f6f569bf",
+  "automation_id": "c0f4226f-5200-4016-bd74-3f829e0abb44",
+  "event_name": "ssrf.probe.27020c87f03c",
+  "resource_id": "ssrf-probe-27020c87f03c",
+  "listener_hits": [
+    {
+      "time_utc": "2026-12-16T17:46:18Z",
+      "client": "127.0.0.1",
+      "method": "GET",
+      "path": "/internal/27020c87f03c",
+      "headers": {
+        "Host": "127.0.0.1:44507",
+        "Accept": "*/*",
+        "Accept-Encoding": "gzip, deflate",
+        "Connection": "keep-alive",
+        "User-Agent": "python-httpx/0.29.0",
+        "Metadata-Flavor": "Google",
+        "X-Prefect-SSRF-Probe": "27020c87f03c",
+        "Content-Length": "26"
+      },
+      "body": "proof-payload-27020c87f03c"
+    }
+  ],
+  "action_executed": {
+    "occurred": "2026-12-16T17:46:18.602533Z",
+    "event": "prefect.automation.action.executed",
+    "resource": {
+      "prefect.resource.id": "prefect.automation.c0f4226f-5200-4016-bd74-3f829e0abb44",
+      "prefect.resource.name": "ssrf-proof-automation-27020c87f03c",
+      "prefect.trigger-type": "event",
+      "prefect.posture": "Reactive"
+    },
+    "related": [
+      {
+        "prefect.resource.id": "prefect.block-document.56f106e0-772d-4629-bcfd-2a27f6f569bf",
+        "prefect.resource.role": "block",
+        "prefect.resource.name": "ssrf-proof-webhook-27020c87f03c"
+      },
+      {
+        "prefect.resource.id": "prefect.block-type.webhook",
+        "prefect.resource.role": "block-type"
+      },
+      {
+        "prefect.resource.id": "prefect.event.01a27ff6-505b-7f2e-8123-5d52fffd7fe1",
+        "prefect.resource.role": "automation-triggered-event"
+      },
+      {
+        "prefect.resource.id": "prefect.event.dff8d958-54df-4fb2-b626-a4bed4027961",
+        "prefect.resource.role": "triggering-event"
+      }
+    ],
+    "payload": {
+      "action_index": 0,
+      "action_type": "call-webhook",
+      "invocation": "01a27ff6-505c-7e4d-ac11-8496d84fe1eb",
+      "status_code": 200,
+      "response_body": "{\"secret\": \"PREFECT_SSRF_PROOF_9cc1aab064c470590c1038452778214a\", \"path\": \"/internal/27020c87f03c\"}",
+      "response_headers": {
+        "server": "BaseHTTP/0.6 Python/3.12.3",
+        "date": "Wed, 16 Dec 2026 17:46:18 GMT",
+        "content-type": "application/json",
+        "content-length": "99"
+      }
+    },
+    "id": "01a27ff6-506a-7cf7-854c-741003b9ed5b",
+    "follows": "01a27ff6-506a-71a3-aea3-852fca8a0f02",
+    "received": "2026-12-16T17:46:18.602628Z"
+  },
+  "action_failed": null
+}

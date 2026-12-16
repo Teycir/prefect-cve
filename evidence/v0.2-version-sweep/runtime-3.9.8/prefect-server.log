@@ -1,0 +1,18 @@
+
+ ___ ___ ___ ___ ___ ___ _____
+| _ \ _ \ __| __| __/ __|_   _|
+|  _/   / _|| _|| _| (__  | |
+|_| |_|_\___|_| |___\___| |_|
+
+Configure Prefect to communicate with the server with:
+
+    prefect config set PREFECT_API_URL=http://127.0.0.1:4297/api
+
+View the API reference documentation at http://127.0.0.1:4297/docs
+
+The dashboard is not built. It looks like you're on a development version.
+See `prefect dev` for development commands.
+
+
+
+18:46:23.799 | WARNING | prefect.server.events.actions - Action failed: 'Webhook call failed: ValueError("\'http://127.0.0.1:46821/internal/b967d0eb2f2e\' is not a valid URL.  It resolves to the private address 127.0.0.1.")'

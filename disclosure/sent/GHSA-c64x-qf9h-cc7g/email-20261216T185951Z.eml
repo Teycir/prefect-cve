@@ -1,0 +1,65 @@
+X-Pm-Content-Encryption: on-compose
+X-Pm-Origin: internal
+Subject: [GHSA-c64x-qf9h-cc7g] Prefect Webhook SSRF bypass (RFC 6598) - reporter
+ follow-up and PoC pack
+To: bugbounty@prefect.io <bugbounty@prefect.io>, security@prefect.io <security@prefect.io>
+From: teycir <teycir@protonmail.com>
+Date: Wed, 16 Dec 2026 18:59:51 +0000
+Mime-Version: 1.0
+Content-Type: multipart/mixed;boundary=---------------------ecfa74b291a784fc0686f6acf219ab2f
+Message-Id: <guwSFz2flJU9lpuaO1kc8rGCTvrwQpXCR0edbG6laQnYJlagygrvRcnf8CUtRS91qSJDOiOY-uANcl_ws5SXgnfZIdxzUjNSJqN7FoxXcbI=@protonmail.com>
+X-Pm-Scheduled-Sent-Original-Time: Wed, 16 Dec 2026 18:59:39 +0000
+X-Pm-Recipient-Authentication: bugbounty%40prefect.io=none; security%40prefect.io=none
+X-Pm-Recipient-Encryption: bugbounty%40prefect.io=none; security%40prefect.io=none
+
+-----------------------ecfa74b291a784fc0686f6acf219ab2f
+Content-Type: multipart/related;boundary=---------------------6d1f5742ab8903b2380536b9dd10cb95
+
+-----------------------6d1f5742ab8903b2380536b9dd10cb95
+Content-Type: text/html;charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDE0
+cHg7Ij48c3Bhbj5IZWxsbyBQcmVmZWN0IHNlY3VyaXR5IHRlYW0sPC9zcGFuPjxkaXY+PGJyPjwv
+ZGl2PjxkaXY+PHNwYW4+SSBhbSBUZXljaXIuIE9uIDIwMjYtMTItMTYgSSBzdWJtaXR0ZWQgYSBw
+cml2YXRlIHNlY3VyaXR5IGFkdmlzb3J5IHRocm91Z2ggR2l0SHViIGZvciBhIFdlYmhvb2sgU1NS
+RiBoYXJkZW5pbmcgYnlwYXNzIGluIFByZWZlY3Q6PC9zcGFuPjwvZGl2PjxkaXY+PGJyPjwvZGl2
+PjxkaXY+PHNwYW4+PGEgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9yZWZlcnJlciBub2ZvbGxvdyBu
+b29wZW5lciIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL1ByZWZlY3RIUS9wcmVmZWN0L3NlY3Vy
+aXR5L2Fkdmlzb3JpZXMvR0hTQS1jNjR4LXFmOWgtY2M3ZyI+aHR0cHM6Ly9naXRodWIuY29tL1By
+ZWZlY3RIUS9wcmVmZWN0L3NlY3VyaXR5L2Fkdmlzb3JpZXMvR0hTQS1jNjR4LXFmOWgtY2M3Zzwv
+YT48L3NwYW4+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj48c3Bhbj5UaGlzIGVtYWlsIGlzIGEg
+c2hvcnQgZm9sbG93LXVwIHdpdGggdGhlIGZ1bGwgcHJvb2Ytb2YtY29uY2VwdCBwYWNrLiBUaGUg
+cGFjayBpcyBpbiBteSByZXBvc2l0b3J5Ojwvc3Bhbj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2
+PjxzcGFuPjxhIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vcmVmZXJyZXIgbm9mb2xsb3cgbm9vcGVu
+ZXIiIGhyZWY9Imh0dHBzOi8vZ2l0aHViLmNvbS9UZXljaXIvcHJlZmVjdC1jdmUiPmh0dHBzOi8v
+Z2l0aHViLmNvbS9UZXljaXIvcHJlZmVjdC1jdmU8L2E+PC9zcGFuPjwvZGl2PjxkaXY+PGJyPjwv
+ZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+PHNwYW4+U3VtbWFyeTogd2l0
+aCBhbGxvd19wcml2YXRlX3VybHM9ZmFsc2UsIHRoZSBXZWJob29rIGJsb2NrIGNoZWNrIHJlamVj
+dHMgb25seSBhZGRyZXNzZXMgd2hlcmUgUHl0aG9uIHJlcG9ydHMgaXAuaXNfcHJpdmF0ZSA9PSBU
+cnVlLiBUaGUgUkZDIDY1OTggU2hhcmVkIEFkZHJlc3MgU3BhY2UgMTAwLjY0LjAuMC8xMCwgaW5j
+bHVkaW5nIDEwMC4xMDAuMTAwLjIwMCBhbmQgMTAwLjY0LjAuMSwgcGFzc2VzIGJvdGggcHJlLWZs
+aWdodCBhbmQgY29ubmVjdGlvbi10aW1lIHZhbGlkYXRpb24uIFRoZSBjYWxsLXdlYmhvb2sgYXV0
+b21hdGlvbiBhY3Rpb24gcmV0dXJucyB1cCB0byAxLDAwMCBjaGFyYWN0ZXJzIG9mIHRoZSByZXNw
+b25zZSBhcyByZXNwb25zZV9ib2R5IGluIHRoZSBwcmVmZWN0LmF1dG9tYXRpb24uYWN0aW9uLmV4
+ZWN1dGVkIGV2ZW50LCBzbyBhbiBhdXRob3Jpc2VkIHByaW5jaXBhbCBjYW4gcmVhZCBpbnRlcm5h
+bCByZXNwb25zZXMuPC9zcGFuPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+PHNwYW4+VGhlIHBh
+Y2sgY29udGFpbnMgdGhlIGFkdmlzb3J5LCB0aGUgb25lLWNvbW1hbmQgcmVwcm9kdWN0aW9uIHNj
+cmlwdCwgZXZpZGVuY2UsIGFuZCBpbnRlZ3JpdHkgbWFuaWZlc3RzLiBObyBDVkUgaXMgYXNzaWdu
+ZWQgYW5kIG5vIENOQSBoYXMgYmVlbiBjb250YWN0ZWQuPC9zcGFuPjwvZGl2PjxkaXY+PGJyPjwv
+ZGl2PjxkaXY+PHNwYW4+UGxlYXNlIGNvbmZpcm0gcmVjZWlwdCBhbmQgbGV0IG1lIGtub3cgdGhl
+IG5leHQgc3RlcHMgb3IgaWYgeW91IG5lZWQgbW9yZSBpbmZvcm1hdGlvbi48L3NwYW4+PC9kaXY+
+PGRpdj48YnI+PC9kaXY+PGRpdj48c3Bhbj5SZWdhcmRzLDwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFu
+PlRleWNpcjwvc3Bhbj48L2Rpdj48c3Bhbj48YSB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub3JlZmVy
+cmVyIG5vZm9sbG93IG5vb3BlbmVyIiBocmVmPSJodHRwczovL2dpdGh1Yi5jb20vVGV5Y2lyIj5o
+dHRwczovL2dpdGh1Yi5jb20vVGV5Y2lyPC9hPjwvc3Bhbj48YnI+PC9kaXY+PGRpdiBzdHlsZT0i
+Zm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDE0cHg7Ij48YnI+PC9k
+aXY+CjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiBBcmlhbCwgc2Fucy1zZXJpZjsgZm9udC1zaXpl
+OiAxNHB4OyIgY2xhc3M9InByb3Rvbm1haWxfc2lnbmF0dXJlX2Jsb2NrIj4KICAgIDxkaXYgY2xh
+c3M9InByb3Rvbm1haWxfc2lnbmF0dXJlX2Jsb2NrLXVzZXIgcHJvdG9ubWFpbF9zaWduYXR1cmVf
+YmxvY2stZW1wdHkiPgoKICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICA8ZGl2IGNsYXNz
+PSJwcm90b25tYWlsX3NpZ25hdHVyZV9ibG9jay1wcm90b24iPgogICAgICAgIFNlbnQgd2l0aCA8
+YSBocmVmPSJodHRwczovL3Byb3Rvbi5tZS9tYWlsL2hvbWUiIHRhcmdldD0iX2JsYW5rIj5Qcm90
+b24gTWFpbDwvYT4gc2VjdXJlIGVtYWlsLgogICAgPC9kaXY+CjwvZGl2Pgo=
+-----------------------6d1f5742ab8903b2380536b9dd10cb95--
+-----------------------ecfa74b291a784fc0686f6acf219ab2f--

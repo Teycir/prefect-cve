@@ -1,0 +1,108 @@
+captured_utc=2026-12-16T17:49:38Z
+source_commit=9b541bce1baf48c1cfb4807a258a740aa813fc12
+sources:
+  https://raw.githubusercontent.com/PrefectHQ/prefect/9b541bce1baf48c1cfb4807a258a740aa813fc12/docs/v3/advanced/security-settings.mdx
+  https://raw.githubusercontent.com/PrefectHQ/prefect/9b541bce1baf48c1cfb4807a258a740aa813fc12/src/prefect/server/api/server.py
+  https://raw.githubusercontent.com/PrefectHQ/prefect/9b541bce1baf48c1cfb4807a258a740aa813fc12/src/prefect/settings/models/server/api.py
+  https://raw.githubusercontent.com/PrefectHQ/prefect/9b541bce1baf48c1cfb4807a258a740aa813fc12/src/prefect/settings/models/api.py
+
+== Basic Authentication docs ==
+## Basic Authentication
+
+Self-hosted Prefect servers can be equipped with Basic Authentication through two settings:
+
+- **`server.api.auth_string="admin:pass"`**: this setting should be set with an administrator / password combination, separated by a colon, on any process that hosts the Prefect webserver (for example `prefect server start`).
+- **`api.auth_string="admin:pass"`**: this setting should be set with the same administrator / password combination as the server on any client process that needs to communicate with the Prefect API (for example, any process that runs a workflow).
+
+With these settings, the UI will prompt for the full authentication string `"admin:pass"` (no quotes) upon first load. It is recommended to store this information in a secure way, such as a Kubernetes Secret or in a private `.env` file. The authentication string must only contain ASCII characters. 
+
+<Warning>
+**Note on API keys**
+
+API keys are only used for [authenticating with Prefect Cloud](/v3/how-to-guides/cloud/manage-users/api-keys).
+
+If both `PREFECT_API_KEY` and `PREFECT_API_AUTH_STRING` are set on the client, `PREFECT_API_KEY` will take precedence. If you plan to use a
+self-hosted Prefect server, make sure `PREFECT_API_KEY` is not set in your active profile or as
+an environment variable, otherwise authentication will fail (`HTTP 401 Unauthorized`). 
+</Warning>
+
+Example `.env` file:
+
+```bash .env
+PREFECT_SERVER_API_AUTH_STRING="admin:pass"
+PREFECT_API_AUTH_STRING="admin:pass"
+```
+
+## Host the UI behind a reverse proxy
+
+When using a reverse proxy (such as [Nginx](https://nginx.org) or [Traefik](https://traefik.io)) to proxy traffic to a 
+ hosted Prefect UI instance, you must also configure the self-hosted Prefect server instance to connect to the API. 
+The [`server.ui.api_url`](/v3/api-ref/settings-ref#serveruisettings) setting should be set to the external proxy URL.
+
+For example, if your external URL is `https://prefect-server.example.com` then you can configure a `prefect.toml` file for your server like this:
+
+```toml prefect.toml
+[server.ui]
+
+== Server API auth enforcement ==
+            ]
+        return await call_next(request)
+
+    auth_string = prefect.settings.PREFECT_SERVER_API_AUTH_STRING.value()
+
+    if auth_string is not None:
+        health_check_paths = {health_check_path, "/ready"}
+
+        @api_app.middleware("http")
+        async def token_validation(request: Request, call_next: Any):  # type: ignore[reportUnusedFunction]
+            header_token = request.headers.get("Authorization")
+
+            # Allow unauthenticated health/ready probes (e.g. k8s).
+            # Use scope["path"] (not request.url.path) because url.path
+            # can be spoofed via Host header manipulation. Use exact path
+            # matching (not suffix matching) to prevent auth bypass via
+            # crafted paths like /variables/name/system-health.
+            scope = request.scope
+            app_path = scope["path"].removeprefix(scope.get("root_path", ""))
+            if app_path in health_check_paths and request.method.upper() == "GET":
+                return await call_next(request)
+            try:
+                if header_token is None:
+                    return JSONResponse(
+                        status_code=status.HTTP_401_UNAUTHORIZED,
+                        content={"exception_message": "Unauthorized"},
+                    )
+                scheme, creds = header_token.split()
+                assert scheme == "Basic"
+                decoded = base64.b64decode(creds).decode("utf-8")
+            except Exception:
+                return JSONResponse(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    content={"exception_message": "Unauthorized"},
+                )
+            if not hmac.compare_digest(decoded, auth_string):
+                return JSONResponse(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    content={"exception_message": "Unauthorized"},
+
+== settings (server) ==
+        ("server", "api")
+    )
+
+    auth_string: Optional[SecretStr] = Field(
+        default=None,
+        description="A string to use for basic authentication with the API in the form 'user:password'.",
+    )
+
+    host: str = Field(
+
+== settings (client) ==
+        default=None,
+        description="The URL of the Prefect API. If not set, the client will attempt to infer it.",
+    )
+    auth_string: Optional[SecretStr] = Field(
+        default=None,
+        description="The auth string used for basic authentication with a self-hosted Prefect API. Should be kept secret.",
+    )
+    key: Optional[SecretStr] = Field(
+        default=None,
