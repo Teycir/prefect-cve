@@ -1,6 +1,6 @@
 # prefect-cve — RT-01 proof pack
 
-> **PRIVATE STAGING — do not push or publish.** No CVE has been assigned or recorded. A private vendor report was submitted to Prefect on 2026-12-16: [GHSA-c64x-qf9h-cc7g](https://github.com/PrefectHQ/prefect/security/advisories/GHSA-c64x-qf9h-cc7g) (not published). Per the disclosure policy, the full PoC package stays private until a CVE record is published or a vendor fix is released with agreed disclosure.
+
 
 CVE submission staging pack for a confirmed SSRF hardening bypass in
 [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect). The finding was
